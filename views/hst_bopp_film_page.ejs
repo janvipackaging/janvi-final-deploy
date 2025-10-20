@@ -259,6 +259,9 @@
                         <input type="hidden" name="Timestamp" id="timestamp">
                         <input type="hidden" name="Source Page" value="HST BOPP Film Blog - <%= location.city %>">
                         <input type="hidden" name="g-recaptcha-response">
+                        <input type="hidden" name="IP_Address">
+<input type="hidden" name="Detected_City">
+<input type="hidden" name="Detected_Country">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div><label for="name" class="form-label">Your Name</label><input type="text" id="name" name="Name" class="form-input" placeholder="John Doe" required></div>
                             <div><label for="email" class="form-label">Your Business Email</label><input type="email" id="email" name="Email" class="form-input" placeholder="john.doe@company.com" required></div>
@@ -401,6 +404,38 @@
     </div>
 
     <script>
+
+        // --- NEW: This object will store the user's location data ---
+const userLocationData = {
+    ip: 'Not available',
+    city: 'Not available',
+    country: 'Not available'
+};
+
+// --- NEW: This function runs on page load to get the user's location ---
+async function fetchUserLocation() {
+    try {
+        const response = await fetch('https://ipapi.co/json/');
+        if (!response.ok) throw new Error('IP API response not ok');
+        const data = await response.json();
+        
+        // Store the fetched data in our object
+        userLocationData.ip = data.ip || 'Not available';
+        userLocationData.city = data.city || 'Not available';
+        userLocationData.country = data.country_name || 'Not available';
+    
+    } catch (error) {
+        console.warn('Could not fetch user location:', error.message);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // --- NEW: Run our location function as soon as the page is ready ---
+    fetchUserLocation();
+
+    // ... (the rest of your original script continues here)
+});
+
         document.addEventListener('DOMContentLoaded', () => {
             // Update Footer Year
             document.getElementById('current-year-footer').textContent = new Date().getFullYear();
@@ -459,6 +494,11 @@
                 submitText.textContent = 'Verifying...';
                 loadingSpinner.classList.remove('hidden');
                 formMessage.classList.add('hidden');
+
+                // --- NEW: Populate the hidden location fields before submission ---
+        form.querySelector('input[name="IP_Address"]').value = userLocationData.ip;
+        form.querySelector('input[name="Detected_City"]').value = userLocationData.city;
+        form.querySelector('input[name="Detected_Country"]').value = userLocationData.country;
                 
                 const siteKey = '6LczL9krAAAAAP3m1X4agBCEPpVbzdJQF8gQ1vgB';
 

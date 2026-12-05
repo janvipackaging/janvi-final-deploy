@@ -1,6 +1,3 @@
-<!-- Top Scroll Progress Bar -->
-<div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 via-yellow-400 to-green-500 z-[100000] transition-all duration-100" style="width: 0%;"></div>
-
 <!-- Express Connect Modal (Triggered on WhatsApp / Call click before form submission) -->
 <div id="express-modal-overlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-[10001] hidden">
     <div class="w-full max-w-sm max-h-[95vh] overflow-y-auto bg-white p-5 sm:p-6 rounded-2xl shadow-2xl relative border border-slate-200">
@@ -65,22 +62,6 @@
             </div>
             <div id="formMessageExpress" class="hidden text-xs p-2.5 rounded-lg text-center font-medium" role="status" aria-live="polite"></div>
         </form>
-    </div>
-</div>
-
-<!-- Mobile Sticky Bottom CTA Bar (Non-intrusive, SEO safe) -->
-<div id="mobile-sticky-cta" class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 z-[998] md:hidden flex justify-between items-center shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-    <div class="flex flex-col">
-        <span class="text-[10px] text-blue-600 font-bold uppercase tracking-wider"><%= typeof location !== 'undefined' && location ? location.city : 'B2B Supply' %></span>
-        <span class="text-xs font-extrabold text-slate-900 leading-tight">Get Wholesale Rate</span>
-    </div>
-    <div class="flex items-center gap-2">
-        <a href="https://wa.me/919136048055?text=Hello%2C%20I%20need%20wholesale%20pricing%20for%20<%= typeof product !== 'undefined' && product ? encodeURIComponent(product.name) : 'Packaging%20Materials' %><% if (typeof location !== 'undefined' && location) { %>%20in%20<%= encodeURIComponent(location.city) %><% } %>" target="_blank" rel="noopener" class="bg-green-600 text-white font-bold py-2 px-3.5 rounded-full text-xs">
-            WhatsApp
-        </a>
-        <a href="#quickQuoteForm" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-xs">
-            Quick Quote
-        </a>
     </div>
 </div>
 

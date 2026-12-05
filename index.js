@@ -1,10 +1,14 @@
 require('dotenv').config();
 const express = require('express');
-const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs');
 const { SitemapStream, SitemapIndexStream, streamToPromise } = require('sitemap');
-const { Product, Location } = require('./models.js');
+const {
+    getAllProducts,
+    getProductBySlug,
+    getAllLocations,
+    getLocationBySlug
+} = require('./lib/dataStore.js');
 const {
     getSiteUrl,
     getActiveLocations,
@@ -17,17 +21,6 @@ const {
 const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
-
-const uri = process.env.MONGO_URI;
-if (uri) {
-    mongoose.connect(uri)
-        .then(() => console.log('Connected to MongoDB.'))
-        .catch(err => {
-            console.error('DB connection error:', err);
-        });
-} else {
-    console.warn('MONGO_URI is not defined in environment.');
-}
 
 function resolveTemplateName(templateName) {
     if (!templateName) return 'product_page';
@@ -51,7 +44,7 @@ app.get('/robots.txt', (req, res) => {
 app.get('/sitemap.xml', async (req, res) => {
     try {
         const hostname = getSiteUrl();
-        const products = await Product.find({ slug: { $ne: 'products' } }).select('slug').lean();
+        const products = await getAllProducts();
         const smIndexStream = new SitemapIndexStream();
         smIndexStream.write({ url: `${hostname}/hub-pages-sitemap.xml` });
         products.forEach(product => {
@@ -72,7 +65,7 @@ app.get('/sitemap.xml', async (req, res) => {
 app.get('/hub-pages-sitemap.xml', async (req, res) => {
     try {
         const hostname = getSiteUrl();
-        const products = await Product.find({ slug: { $ne: 'products' } }).select('slug').lean();
+        const products = await getAllProducts();
         const smStream = new SitemapStream({ hostname });
         products.forEach(product => {
             smStream.write({ url: `/products/${product.slug}/all-locations`, changefreq: 'weekly', priority: 0.9 });
@@ -95,11 +88,11 @@ app.get('/sitemaps/:fileName', async (req, res, next) => {
 
     const productSlug = fileName.slice(0, -4);
     try {
-        const product = await Product.findOne({ slug: productSlug }).select('slug').lean();
+        const product = await getProductBySlug(productSlug);
         if (!product) return res.status(404).send('Sitemap not found');
 
         const hostname = getSiteUrl();
-        const allLocations = await Location.find({}).select('city slug state country').lean();
+        const allLocations = await getAllLocations();
         const { activeLocations } = getActiveLocations(allLocations);
 
         const smStream = new SitemapStream({ hostname });
@@ -126,8 +119,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', async (req, res) => {
     try {
         const siteUrl = getSiteUrl();
-        const products = await Product.find({ slug: { $ne: 'products' } }).lean();
-        const allLocations = await Location.find({}).select('city slug state country').lean();
+        const [products, allLocations] = await Promise.all([
+            getAllProducts(),
+            getAllLocations()
+        ]);
         const rollout = getActiveLocations(allLocations);
         const topCities = rollout.activeLocations.slice(0, 24);
         res.render('index', {
@@ -152,17 +147,17 @@ app.get('/', async (req, res) => {
 app.get('/products/:productSlug/all-locations', async (req, res) => {
     try {
         const { productSlug } = req.params;
-        const product = await Product.findOne({ slug: productSlug }).lean();
+        const product = await getProductBySlug(productSlug);
         if (!product) {
             return res.status(404).send('Product not found');
         }
-        const allLocations = await Location.find({}).select('city slug state country').lean();
+        const [allLocations, allProducts] = await Promise.all([
+            getAllLocations(),
+            getAllProducts()
+        ]);
         const rollout = getActiveLocations(allLocations);
         const regionGroups = groupLocationsByRegion(rollout.activeLocations);
-        const otherProducts = await Product.find({ slug: { $nin: [productSlug, 'products'] } })
-            .select('name slug')
-            .limit(12)
-            .lean();
+        const otherProducts = allProducts.filter(p => p.slug !== productSlug).slice(0, 12);
 
         res.render('hub_page', {
             siteUrl: getSiteUrl(),
@@ -183,11 +178,11 @@ app.get('/products/:productSlug/all-locations', async (req, res) => {
 app.get('/products/:productSlug/:citySlug', async (req, res) => {
     try {
         const { productSlug, citySlug } = req.params;
-        const [product, location, allLocations, otherProducts] = await Promise.all([
-            Product.findOne({ slug: productSlug }).lean(),
-            Location.findOne({ slug: citySlug }).lean(),
-            Location.find({}).select('city slug state country').lean(),
-            Product.find({ slug: { $nin: [productSlug, 'products'] } }).select('name slug').limit(8).lean()
+        const [product, location, allLocations, allProducts] = await Promise.all([
+            getProductBySlug(productSlug),
+            getLocationBySlug(citySlug),
+            getAllLocations(),
+            getAllProducts()
         ]);
 
         if (!product || !location) {
@@ -198,6 +193,7 @@ app.get('/products/:productSlug/:citySlug', async (req, res) => {
         const canonicalUrl = `${siteUrl}/products/${product.slug}/${location.slug}`;
         const rollout = getActiveLocations(allLocations);
         const relatedCities = getRelatedCities(rollout.activeLocations, location, 12);
+        const otherProducts = allProducts.filter(p => p.slug !== productSlug).slice(0, 8);
         const locationCtx = getLocationContext(location, product);
         const viewToRender = resolveTemplateName(product.templateName);
 

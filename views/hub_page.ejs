@@ -1,27 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <%- include('partials/head_tracking') %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- This meta tag is important. It tells Google to index this page and follow all the links on it. -->
-    <meta name="robots" content="index, follow"> 
-    <title>All Locations for <%= product.name %> | Janvi Packaging</title>
+    <meta name="robots" content="index, follow">
+    <title><%= product.name %> Suppliers by City &amp; State | Janvi Packaging</title>
+    <meta name="description" content="Find wholesale supply of <%= product.name %> across <%= activeCityCount %> active industrial cities and regions. Fast pan-India road &amp; rail dispatch plus global exports from Janvi Packaging.">
+    <link rel="canonical" href="<%= siteUrl %>/products/<%= product.slug %>/all-locations" />
+    <link rel="icon" href="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="p-8 bg-gray-50">
-    <h1 class="text-3xl font-bold mb-4 text-gray-800">All Available Locations for <%= product.name %></h1>
-    <p class="mb-6 text-gray-600">This page provides a complete list of all our service areas for <%= product.name %> to assist search engine crawlers in discovering and indexing our content.</p>
-    
-    <!-- This is the loop that creates a link for every single location in your database -->
-    <ul class="list-disc list-inside space-y-1">
-        <% locations.forEach(location => { %>
-            <li>
-                <a href="/products/<%= product.slug %>/<%= location.slug %>" class="text-blue-600 hover:underline">
-                    <%= product.name %> in <%= location.city %>, <%= location.state %>
-                </a>
-            </li>
-        <% }); %>
-    </ul>
+<body class="bg-slate-50 text-slate-800">
+    <header class="bg-white shadow-sm py-3 sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3">
+                <img src="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" alt="Janvi Packaging Logo" class="h-12 w-auto">
+            </a>
+            <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="/" class="text-slate-600 hover:text-blue-600">All Products</a>
+                <a href="https://wa.me/919136048055?text=Hello%2C%20I%20need%20a%20wholesale%20quote%20for%20<%= encodeURIComponent(product.name) %>" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full">WhatsApp Quote</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-8 py-10 max-w-6xl space-y-10">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-500 flex items-center gap-2">
+            <a href="/" class="hover:text-blue-600">Home</a>
+            <span>/</span>
+            <span class="text-slate-800 font-semibold"><%= product.name %> Service Locations</span>
+        </nav>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase">
+                <%= productCtx.categoryLabel %>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                <%= product.name %> Supply Locations
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-3xl">
+                <%= product.description %> Select your city below to view local delivery timelines, bulk supply options (<%= productCtx.supplyUnit %>), and instant pricing from Janvi Packaging.
+            </p>
+        </section>
+
+        <section class="space-y-6">
+            <% regionGroups.forEach(function(group) { %>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+                <h2 class="text-lg font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
+                    <%= group.state %> <span class="text-xs font-normal text-slate-500">(<%= group.country %>)</span>
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <% group.cities.forEach(function(location) { %>
+                        <a href="/products/<%= product.slug %>/<%= location.slug %>" class="text-xs sm:text-sm bg-slate-50 hover:bg-blue-50 text-blue-700 border border-slate-200 px-3 py-1.5 rounded-lg transition">
+                            <%= product.name %> in <%= location.city %>
+                        </a>
+                    <% }); %>
+                </div>
+            </div>
+            <% }); %>
+        </section>
+
+        <% if (otherProducts && otherProducts.length > 0) { %>
+        <section class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Explore Other Packaging Products</h2>
+            <div class="flex flex-wrap gap-2">
+                <% otherProducts.forEach(function(op) { %>
+                    <a href="/products/<%= op.slug %>/all-locations" class="text-xs sm:text-sm bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-700 px-3 py-1.5 rounded-lg">
+                        <%= op.name %>
+                    </a>
+                <% }); %>
+            </div>
+        </section>
+        <% } %>
+    </main>
+    <%- include('partials/express_connect') %>
 </body>
 </html>
-

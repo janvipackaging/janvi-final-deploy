@@ -1,0 +1,261 @@
+<!-- Regional Supply Details, Fast Lead Capture, FAQs & Internal Mesh -->
+<section class="bg-white border-t border-slate-200 py-10 px-4 md:px-8">
+    <div class="container mx-auto max-w-6xl space-y-10">
+
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-500 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-blue-600 font-medium">Home</a>
+            <span>/</span>
+            <a href="/products/<%= product.slug %>/all-locations" class="hover:text-blue-600 font-medium"><%= product.name %> Locations</a>
+            <span>/</span>
+            <span class="text-slate-800 font-semibold"><%= locationCtx.areaLabel %></span>
+        </nav>
+
+        <!-- Fast B2B Quote + Regional Logistics Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                    Wholesale Supply • <%= locationCtx.country %>
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                    <%= product.name %> Dispatch &amp; Bulk Supply for <%= locationCtx.areaLabel %>
+                </h2>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                    Janvi Packaging supplies industrial and commercial buyers across <strong><%= locationCtx.areaLabel %> (<%= locationCtx.country %>)</strong> with <%= product.name %> featuring <%= productCtx.specDetails %>.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs uppercase font-semibold text-slate-500 mb-1">Logistics &amp; Freight</div>
+                        <div class="text-sm font-semibold text-slate-800"><%= locationCtx.freightMode %></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs uppercase font-semibold text-slate-500 mb-1">Estimated Transit</div>
+                        <div class="text-sm font-semibold text-slate-800"><%= locationCtx.dispatchWindow %></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs uppercase font-semibold text-slate-500 mb-1">Order Quantity Unit</div>
+                        <div class="text-sm font-semibold text-slate-800"><%= productCtx.supplyUnit %></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs uppercase font-semibold text-slate-500 mb-1">Supplier GSTIN</div>
+                        <div class="text-sm font-semibold text-slate-800">27AHOPJ2752P2ZN (Mumbai HQ)</div>
+                    </div>
+                </div>
+
+                <% if (productCtx.specsTable && productCtx.specsTable.length > 0) { %>
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 uppercase tracking-wide">
+                        <%= product.name %> — B2B Supply Specifications
+                    </div>
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <tbody class="divide-y divide-slate-200">
+                            <% productCtx.specsTable.forEach(function(row) { %>
+                            <tr>
+                                <th class="py-2.5 px-4 font-semibold text-slate-700 bg-slate-50 w-2/5"><%= row.label %></th>
+                                <td class="py-2.5 px-4 text-slate-800"><%= row.value %></td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+
+                <% if (product.features && product.features.length > 0) { %>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-2">Key Product Highlights</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <% product.features.forEach(function(feat) { %>
+                            <span class="bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">✓ <%= feat %></span>
+                        <% }); %>
+                    </div>
+                </div>
+                <% } %>
+
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-2">Industries We Serve in <%= location.city %></h3>
+                    <div class="flex flex-wrap gap-2">
+                        <% productCtx.industries.forEach(function(ind) { %>
+                            <span class="bg-blue-50 text-blue-800 text-xs font-medium px-3 py-1 rounded-full"><%= ind %></span>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High-Converting Quick Quote Box (IndiaMART-style low friction) -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+                <h3 class="text-xl font-bold mb-1 text-yellow-400">Get Instant Quote for <%= location.city %></h3>
+                <p class="text-slate-300 text-xs sm:text-sm mb-5">Enter just your phone number &amp; quantity — our sales team replies within 30 minutes.</p>
+
+                <form id="quickQuoteForm" class="space-y-3" novalidate>
+                    <input type="hidden" name="Timestamp">
+                    <input type="hidden" name="Source Page" value="Quick Quote - <%= product.name %> in <%= locationCtx.areaLabel %>">
+                    <input type="hidden" name="g-recaptcha-response">
+                    <input type="hidden" name="IP_Address">
+                    <input type="hidden" name="Detected_City">
+                    <input type="hidden" name="Detected_Country">
+                    <input type="hidden" name="Email" value="quick-quote@cities.janvipackaging.online">
+                    <input type="hidden" name="Company" value="Quick Inquiry (<%= location.city %>)">
+                    <input type="hidden" name="Country" value="<%= locationCtx.country %>">
+                    <input type="hidden" name="Film Type" value="<%= product.name %>">
+
+                    <div>
+                        <label for="qq-phone" class="block text-xs font-semibold text-slate-200 mb-1">Phone / WhatsApp Number *</label>
+                        <input type="tel" id="qq-phone" name="Phone" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <div>
+                        <label for="qq-name" class="block text-xs font-semibold text-slate-200 mb-1">Your Name / Company</label>
+                        <input type="text" id="qq-name" name="Name" placeholder="e.g., Rajesh / ABC Packaging" class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <div>
+                        <label for="qq-qty" class="block text-xs font-semibold text-slate-200 mb-1">Quantity &amp; Size Requirement *</label>
+                        <input type="text" id="qq-qty" name="Quantity" required placeholder="<%= productCtx.specPlaceholder %>" class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <input type="hidden" name="Message" value="Quick quote request for <%= product.name %> in <%= locationCtx.areaLabel %>">
+                    </div>
+
+                    <button type="submit" id="qq-submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold py-3 px-4 rounded-lg transition text-sm sm:text-base">
+                        Request Best Price in <%= location.city %>
+                    </button>
+                    <a href="https://wa.me/919136048055?text=Hello%2C%20please%20share%20wholesale%20rate%20for%20<%= encodeURIComponent(product.name) %>%20in%20<%= encodeURIComponent(locationCtx.areaLabel) %>." target="_blank" rel="noopener" class="w-full block text-center bg-green-600 hover:bg-green-500 text-white font-semibold py-2.5 px-4 rounded-lg transition text-sm">
+                        Or Get Rate Directly on WhatsApp
+                    </a>
+                    <div id="qq-status" class="hidden text-xs p-2.5 rounded-lg text-center font-medium"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Visible FAQs matching FAQPage JSON-LD -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
+                Frequently Asked Questions — <%= product.name %> in <%= location.city %>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <% locationCtx.faqs.forEach(function(faq) { %>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-semibold text-slate-900 text-sm sm:text-base mb-1.5"><%= faq.q %></h3>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed"><%= faq.a %></p>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- Internal Linking Mesh (Other Products in Same City + Nearby Cities) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <% if (relatedCities && relatedCities.length > 0) { %>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">
+                    <%= product.name %> Supply in Nearby Cities
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <% relatedCities.forEach(function(c) { %>
+                        <a href="/products/<%= product.slug %>/<%= c.slug %>" class="text-xs sm:text-sm bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 px-3 py-1.5 rounded-lg transition">
+                            <%= c.city %><% if (c.state) { %>, <%= c.state %><% } %>
+                        </a>
+                    <% }); %>
+                </div>
+                <div class="mt-4">
+                    <a href="/products/<%= product.slug %>/all-locations" class="text-xs sm:text-sm font-semibold text-blue-700 hover:underline">
+                        View all <%= product.name %> supply locations &rarr;
+                    </a>
+                </div>
+            </div>
+            <% } %>
+
+            <% if (otherProducts && otherProducts.length > 0) { %>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">
+                    Other Packaging Products in <%= location.city %>
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <% otherProducts.forEach(function(op) { %>
+                        <a href="/products/<%= op.slug %>/<%= location.slug %>" class="text-xs sm:text-sm bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 px-3 py-1.5 rounded-lg transition">
+                            <%= op.name %> in <%= location.city %>
+                        </a>
+                    <% }); %>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    var qqForm = document.getElementById('quickQuoteForm');
+    if (!qqForm) return;
+    qqForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var phone = qqForm.querySelector('input[name="Phone"]').value.trim();
+        var qty = qqForm.querySelector('input[name="Quantity"]').value.trim();
+        var nameInput = qqForm.querySelector('input[name="Name"]');
+        var statusEl = document.getElementById('qq-status');
+        var btn = document.getElementById('qq-submit');
+
+        if (!phone || phone.length < 7) {
+            statusEl.textContent = 'Please enter a valid phone or WhatsApp number.';
+            statusEl.className = 'text-xs p-2.5 rounded-lg text-center font-medium bg-red-100 text-red-800';
+            statusEl.classList.remove('hidden');
+            return;
+        }
+        if (!nameInput.value.trim()) {
+            nameInput.value = 'Quick Lead (' + phone + ')';
+        }
+        var msgInput = qqForm.querySelector('input[name="Message"]');
+        msgInput.value = 'Quick Quote for <%= product.name %> in <%= locationCtx.areaLabel %> | Qty/Specs: ' + (qty || 'Bulk Inquiry');
+
+        if (typeof userLocationData !== 'undefined') {
+            qqForm.querySelector('input[name="IP_Address"]').value = userLocationData.ip || 'Not available';
+            qqForm.querySelector('input[name="Detected_City"]').value = userLocationData.city || 'Not available';
+            qqForm.querySelector('input[name="Detected_Country"]').value = userLocationData.country || 'Not available';
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        statusEl.classList.add('hidden');
+
+        var sendRequest = async function(token) {
+            qqForm.querySelector('input[name="g-recaptcha-response"]').value = token || '';
+            qqForm.querySelector('input[name="Timestamp"]').value = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+            if (typeof window.__jpSyncForms === 'function') window.__jpSyncForms(true);
+            var eid = qqForm.querySelector('input[name="event_id"]') ? qqForm.querySelector('input[name="event_id"]').value : '';
+            var scriptURL = 'https://script.google.com/macros/s/AKfycbyIcy3haMyESIv3SufN84-PIoZnWRBGeKWPV4wKFZtSRrBwgINwFCPB5ICEvUywZz2g/exec';
+            try {
+                if (typeof window.__jpDispatchToGoogleScript === 'function') {
+                    await window.__jpDispatchToGoogleScript(scriptURL, new FormData(qqForm));
+                } else {
+                    await fetch(scriptURL, { method: 'POST', body: new FormData(qqForm), mode: 'no-cors' });
+                }
+                sessionStorage.setItem('formSubmitted', 'true');
+                sessionStorage.setItem('userName', nameInput.value.trim() || 'there');
+                sessionStorage.setItem('filmType', '<%= product.name %>');
+                if (typeof window.sendFrontendConversions === 'function') {
+                    window.sendFrontendConversions(qqForm, eid, 'Quick Quote');
+                } else if (typeof gtag_report_conversion === 'function') {
+                    gtag_report_conversion();
+                }
+                statusEl.textContent = 'Thank you! Our team will contact you shortly.';
+                statusEl.className = 'text-xs p-2.5 rounded-lg text-center font-medium bg-green-100 text-green-800';
+                qqForm.reset();
+            } catch (err) {
+                statusEl.textContent = 'Could not submit: ' + err.message + '. Please message us on WhatsApp.';
+                statusEl.className = 'text-xs p-2.5 rounded-lg text-center font-medium bg-red-100 text-red-800';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Request Best Price in <%= location.city %>';
+                statusEl.classList.remove('hidden');
+            }
+        };
+
+        if (typeof grecaptcha !== 'undefined') {
+            grecaptcha.ready(function() {
+                grecaptcha.execute('6LczL9krAAAAAP3m1X4agBCEPpVbzdJQF8gQ1vgB', { action: 'submit' })
+                    .then(sendRequest)
+                    .catch(function() { sendRequest(''); });
+            });
+        } else {
+            sendRequest('');
+        }
+    });
+})();
+</script>
+<%- include('express_connect') %>

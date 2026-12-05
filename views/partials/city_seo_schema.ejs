@@ -1,0 +1,76 @@
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="<%= product.name %> Supplier in <%= locationCtx.areaLabel %> | Janvi Packaging">
+    <meta property="og:description" content="Direct wholesale supply of <%= product.name %> in <%= locationCtx.areaLabel %>. <%= locationCtx.dispatchWindow %>. Request bulk pricing on WhatsApp or quick quote.">
+    <meta property="og:url" content="<%= canonicalUrl %>">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.janvipackaging.online/images/bopp-film-og-image.jpg">
+
+    <script type="application/ld+json">
+    <%- JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "All Products & Cities",
+                        "item": siteUrl + "/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": product.name,
+                        "item": siteUrl + "/products/" + product.slug + "/all-locations"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": product.name + " in " + location.city,
+                        "item": canonicalUrl
+                    }
+                ]
+            },
+            {
+                "@type": "Service",
+                "name": product.name + " Wholesale Supply in " + locationCtx.areaLabel,
+                "serviceType": productCtx.categoryLabel,
+                "url": canonicalUrl,
+                "description": (product.description || product.name) + " supplied in " + locationCtx.areaLabel + " by Janvi Packaging.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "Janvi Packaging",
+                    "url": "https://janvipackaging.online/",
+                    "telephone": "+91-9136048055",
+                    "email": "sales@janvipackaging.com",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "13 Bhagyoday Utkarsk, Parsiwadi, Kaju Hill, Ghatkopar West",
+                        "addressLocality": "Mumbai",
+                        "addressRegion": "Maharashtra",
+                        "postalCode": "400084",
+                        "addressCountry": "IN"
+                    }
+                },
+                "areaServed": {
+                    "@type": "Place",
+                    "name": locationCtx.areaLabel + ", " + locationCtx.country
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": locationCtx.faqs.map(function(f) {
+                    return {
+                        "@type": "Question",
+                        "name": f.q,
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": f.a
+                        }
+                    };
+                })
+            }
+        ]
+    }) %>
+    </script>

@@ -11,61 +11,7 @@
         -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
     -->
 
-    <!-- Consolidated Analytics and Tracking Scripts -->
-    <!-- Meta Pixel Code -->
-    <script>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '712778631471419');
-        fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=712778631471419&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "rtup735gxy");
-    </script>
-
-    <!-- Google tag (gtag.js) - CONSOLIDATED SCRIPT -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16958346776"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-16958346776');
-      gtag('config', 'G-FYDPD1DHRQ');
-    </script>
-    
-    <script>
-      function gtag_report_conversion(url) {
-        var callback = function () {
-          if (typeof(url) != 'undefined') {
-            window.location = url;
-          }
-        };
-        gtag('event', 'conversion', {
-            'send_to': 'AW-16958346776/XZW8CIr1vM8aEJisr5Y_',
-            'event_callback': callback
-        });
-        return false;
-      }
-    </script>
-    
-    <!-- Google reCAPTCHA v3 Script -->
-    <script src="https://www.google.com/recaptcha/api.js?render=6LczL9krAAAAAP3m1X4agBCEPpVbzdJQF8gQ1vgB"></script>
-
+    <%- include('partials/head_tracking') %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -78,7 +24,8 @@
     <meta name="keywords" content="Clear BOPP film in <%= location.city %>, BOPP film <%= location.city %>, glossy BOPP <%= location.city %>, matte BOPP <%= location.city %>, TT grade BOPP <%= location.city %>, packaging films <%= location.city %>, flexible packaging <%= location.city %>, Janvi Packaging">
     <meta name="author" content="Janvi Packaging">
     <link rel="icon" href="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" type="image/png">
-    <link rel="canonical" href="https://janvipackaging.online/blogs/clear-bopp-film-in-<%= location.slug %>.html" />
+    <link rel="canonical" href="<%= canonicalUrl %>" />
+    <%- include('partials/city_seo_schema') %>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -338,6 +285,7 @@
             </div>
         </div>
     </section>
+    <%- include('partials/city_enrichment') %>
 </main>
 
 <footer class="bg-primary-dark text-white-subtle py-8 sm:py-10">

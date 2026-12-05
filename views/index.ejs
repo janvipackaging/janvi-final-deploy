@@ -1,52 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <%- include('partials/head_tracking') %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Janvi Packaging - Premier Film Solutions</title>
+    <meta name="robots" content="index, follow">
+    <title>Janvi Packaging | Pan-India &amp; Global B2B Packaging Supply Directory</title>
+    <meta name="description" content="Direct wholesale supplier of BOPP, CPP, Polyester, LDPE, HM films, Kraft &amp; Butter papers, paperboards, and aluminium container lids across major industrial cities.">
+    <link rel="canonical" href="<%= siteUrl %>/" />
+    <link rel="icon" href="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="bg-gray-100">
+<body class="bg-slate-50 text-slate-800">
 
-    <header id="main-header" class="bg-white shadow-md py-2 fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-4 md:px-8 flex justify-center items-center">
-            <a href="/" class="cursor-pointer">
-                <img src="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" alt="Janvi Packaging Logo" class="header-logo-img">
+    <header id="main-header" class="bg-white shadow-sm py-3 sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="https://janvipackaging.online/" class="flex items-center gap-3">
+                <img src="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" alt="Janvi Packaging Logo" class="h-12 md:h-14 w-auto">
             </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="https://janvipackaging.online/" class="text-slate-600 hover:text-blue-600">Main Website</a>
+                <a href="#products-directory" class="text-slate-600 hover:text-blue-600">Products</a>
+                <a href="#top-cities" class="text-slate-600 hover:text-blue-600">Service Cities</a>
+                <a href="https://wa.me/919136048055" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-full">WhatsApp Quote</a>
+            </nav>
         </div>
     </header>
-    
-    <main class="pt-32 text-center">
-        <div class="container mx-auto px-4">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4">
-                Global Supplier of Premium Packaging Films
+
+    <main class="container mx-auto px-4 md:px-8 py-12 max-w-6xl space-y-14">
+        <section class="text-center space-y-4">
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase">
+                Pan-India &amp; Export Wholesale Supply
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900">
+                City-Wise Packaging Material Supply Directory
             </h1>
-            <p class="text-lg text-slate-600 mb-8 max-w-3xl mx-auto">
-                Janvi Packaging provides high-quality BOPP, Polyester, CPP, and other specialized films for businesses worldwide. Explore our products available in your city.
+            <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto">
+                Janvi Packaging supplies industrial BOPP, CPP, PET, LDPE &amp; HM films, Kraft &amp; Butter papers, packaging boards, and aluminium container lids from our Mumbai hub to <%= activeCityCount > 0 ? activeCityCount : 'major' %> active industrial &amp; commercial hubs.
             </p>
+        </section>
 
-            <div class="border-t border-gray-200 my-8"></div>
-
-            <h2 class="text-2xl font-bold text-slate-700 mb-4">
-                Explore Popular Pages
-            </h2>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="/products/clear-bopp-film/mumbai" class="bg-blue-600 text-white font-semibold py-2 px-5 rounded-full hover:bg-blue-700 transition duration-300">
-                    BOPP Film in Mumbai
-                </a>
-                <a href="/products/polyester-film/dubai" class="bg-blue-600 text-white font-semibold py-2 px-5 rounded-full hover:bg-blue-700 transition duration-300">
-                    Polyester Film in Dubai
-                </a>
-                <a href="/products/cpp-film/london" class="bg-blue-600 text-white font-semibold py-2 px-5 rounded-full hover:bg-blue-700 transition duration-300">
-                    CPP Film in London
-                </a>
-                 <a href="/products/ldpe-film/new-york-city" class="bg-blue-600 text-white font-semibold py-2 px-5 rounded-full hover:bg-blue-700 transition duration-300">
-                    LDPE Film in New York
-                </a>
+        <section id="top-cities" class="space-y-4">
+            <h2 class="text-2xl font-bold text-slate-900">Popular City &amp; Product Combinations</h2>
+            <div class="flex flex-wrap gap-3">
+                <a href="/products/clear-bopp-film/mumbai" class="bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-full hover:bg-blue-700 transition">Clear BOPP Film in Mumbai</a>
+                <a href="/products/clear-bopp-film/ahmedabad" class="bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-full hover:bg-blue-700 transition">Clear BOPP Film in Ahmedabad</a>
+                <a href="/products/cpp-film/delhi" class="bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-full hover:bg-blue-700 transition">CPP Film in Delhi</a>
+                <a href="/products/metallized-bopp-film/pune" class="bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-full hover:bg-blue-700 transition">Metallized BOPP in Pune</a>
+                <a href="/products/polyester-film/surat" class="bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-full hover:bg-blue-700 transition">Polyester Film in Surat</a>
+                <a href="/products/ldpe-film/bengaluru" class="bg-blue-600 text-white text-sm font-semibold py-2 px-4 rounded-full hover:bg-blue-700 transition">LDPE Film in Bengaluru</a>
             </div>
-        </div>
+        </section>
+
+        <% if (products && products.length > 0) { %>
+        <section id="products-directory" class="space-y-5">
+            <h2 class="text-2xl font-bold text-slate-900">Browse All Products by City (<%= products.length %> Products)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <% products.forEach(function(product) { %>
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900"><%= product.name %></h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1"><%= product.description || 'Industrial wholesale supply across major cities.' %></p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                        <a href="/products/<%= product.slug %>/all-locations" class="text-xs font-semibold text-blue-700 hover:underline">All Locations &rarr;</a>
+                        <% if (topCities && topCities.length > 0) { %>
+                            <% topCities.slice(0, 3).forEach(function(city) { %>
+                                <a href="/products/<%= product.slug %>/<%= city.slug %>" class="text-xs bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 px-2.5 py-1 rounded">
+                                    <%= city.city %>
+                                </a>
+                            <% }); %>
+                        <% } %>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </section>
+        <% } %>
+
+        <% if (topCities && topCities.length > 0) { %>
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+            <h2 class="text-xl font-bold text-slate-900">Priority Industrial Hubs Currently Active</h2>
+            <div class="flex flex-wrap gap-2">
+                <% topCities.forEach(function(c) { %>
+                    <a href="/products/clear-bopp-film/<%= c.slug %>" class="text-xs sm:text-sm bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 px-3 py-1.5 rounded-lg">
+                        <%= c.city %><% if (c.state) { %>, <%= c.state %><% } %>
+                    </a>
+                <% }); %>
+            </div>
+        </section>
+        <% } %>
     </main>
 
+    <footer class="bg-slate-900 text-slate-300 py-8 mt-12">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
+            <p>Janvi Packaging • 13 Bhagyoday Utkarsk, Ghatkopar West, Mumbai 400084 • GSTIN: 27AHOPJ2752P2ZN</p>
+            <div class="flex gap-4">
+                <a href="tel:+919136048055" class="hover:text-white">+91 9136048055</a>
+                <a href="mailto:sales@janvipackaging.com" class="hover:text-white">sales@janvipackaging.com</a>
+            </div>
+        </div>
+    </footer>
+    <%- include('partials/express_connect') %>
 </body>
 </html>

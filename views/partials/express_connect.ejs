@@ -1,0 +1,250 @@
+<!-- Top Scroll Progress Bar -->
+<div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 via-yellow-400 to-green-500 z-[100000] transition-all duration-100" style="width: 0%;"></div>
+
+<!-- Express Connect Modal (Triggered on WhatsApp / Call click before form submission) -->
+<div id="express-modal-overlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-[10001] hidden">
+    <div class="w-full max-w-sm max-h-[95vh] overflow-y-auto bg-white p-5 sm:p-6 rounded-2xl shadow-2xl relative border border-slate-200">
+        <button onclick="window.closeExpressModal()" type="button" class="absolute top-3 right-3 text-gray-400 hover:text-red-500 bg-gray-100 hover:bg-red-50 transition rounded-full p-2 focus:outline-none" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <div class="text-center mb-4 mt-1">
+            <span class="inline-block py-1 px-3 rounded-full bg-yellow-100 text-yellow-800 text-[10px] sm:text-xs font-black uppercase tracking-widest mb-1.5">Express Connect</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Almost there!</h3>
+            <p class="text-xs sm:text-sm text-gray-500">Share basic details to connect instantly for <%= typeof product !== 'undefined' && product ? product.name : 'Packaging Solutions' %><% if (typeof location !== 'undefined' && location) { %> in <%= location.city %><% } %>.</p>
+        </div>
+
+        <form id="contactFormExpress" method="POST" class="space-y-3">
+            <input type="hidden" name="Timestamp">
+            <input type="hidden" name="Source Page" value="Express Connect - <%= typeof product !== 'undefined' && product ? product.name : 'Directory' %><% if (typeof locationCtx !== 'undefined' && locationCtx) { %> in <%= locationCtx.areaLabel %><% } %>">
+            <input type="hidden" name="g-recaptcha-response">
+            <input type="hidden" name="IP_Address">
+            <input type="hidden" name="Detected_City">
+            <input type="hidden" name="Detected_Country">
+            <input type="hidden" name="Quantity" value="-">
+            <input type="hidden" name="Company" value="Express User<% if (typeof location !== 'undefined' && location) { %> (<%= location.city %>)<% } %>">
+            <input type="hidden" name="Country" value="<%= typeof locationCtx !== 'undefined' && locationCtx ? locationCtx.country : 'India' %>">
+            <input type="hidden" name="Message" id="expressMessage" value="User triggered Express Connect">
+
+            <div>
+                <label for="nameExpress" class="block text-slate-700 text-xs font-bold mb-1">Full Name</label>
+                <input type="text" id="nameExpress" name="Name" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Anand Mehta" required>
+            </div>
+            <div>
+                <label for="phoneExpress" class="block text-slate-700 text-xs font-bold mb-1">Phone / WhatsApp Number</label>
+                <input type="tel" id="phoneExpress" name="Phone" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="+91 98765 43210" required>
+            </div>
+            <div>
+                <label for="emailExpress" class="block text-slate-700 text-xs font-bold mb-1">Business Email</label>
+                <input type="email" id="emailExpress" name="Email" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="name@company.com" required>
+            </div>
+            <div>
+                <label for="filmTypeExpress" class="block text-slate-700 text-xs font-bold mb-1">Product Requirement</label>
+                <select id="filmTypeExpress" name="Film Type" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <% if (typeof product !== 'undefined' && product) { %>
+                        <option value="<%= product.name %>" selected><%= product.name %></option>
+                    <% } %>
+                    <option value="BOPP Film">BOPP Film</option>
+                    <option value="Polyester Film">Polyester Film</option>
+                    <option value="LDPE Film">LDPE Film</option>
+                    <option value="HM Film">HM Film</option>
+                    <option value="CPP Film">CPP Film</option>
+                    <option value="Metallized Film">Metallized Film</option>
+                    <option value="Kraft & Butter Paper">Kraft &amp; Butter Paper</option>
+                    <option value="Paperboard / Duplex">Paperboard / Duplex</option>
+                    <option value="Aluminium Container Lid">Aluminium Container Lid</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="pt-1">
+                <button type="submit" id="expressSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-5 rounded-lg shadow-md flex items-center justify-center text-sm">
+                    <span id="submitTextExpress">Connect Now</span>
+                    <span id="loadingSpinnerExpress" class="hidden h-4 w-4 border-t-2 border-r-2 border-white rounded-full ml-2 animate-spin"></span>
+                </button>
+            </div>
+            <div id="formMessageExpress" class="hidden text-xs p-2.5 rounded-lg text-center font-medium" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+</div>
+
+<!-- Mobile Sticky Bottom CTA Bar (Non-intrusive, SEO safe) -->
+<div id="mobile-sticky-cta" class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 z-[998] md:hidden flex justify-between items-center shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="flex flex-col">
+        <span class="text-[10px] text-blue-600 font-bold uppercase tracking-wider"><%= typeof location !== 'undefined' && location ? location.city : 'B2B Supply' %></span>
+        <span class="text-xs font-extrabold text-slate-900 leading-tight">Get Wholesale Rate</span>
+    </div>
+    <div class="flex items-center gap-2">
+        <a href="https://wa.me/919136048055?text=Hello%2C%20I%20need%20wholesale%20pricing%20for%20<%= typeof product !== 'undefined' && product ? encodeURIComponent(product.name) : 'Packaging%20Materials' %><% if (typeof location !== 'undefined' && location) { %>%20in%20<%= encodeURIComponent(location.city) %><% } %>" target="_blank" rel="noopener" class="bg-green-600 text-white font-bold py-2 px-3.5 rounded-full text-xs">
+            WhatsApp
+        </a>
+        <a href="#quickQuoteForm" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-xs">
+            Quick Quote
+        </a>
+    </div>
+</div>
+
+<script>
+(function() {
+    var pendingConnectUrl = '';
+    var pendingConnectType = '';
+
+    async function dispatchToGoogleScript(scriptURL, formData) {
+        if (!navigator.onLine) {
+            throw new Error('Please check your internet connection and try again.');
+        }
+        var fetchCall = fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' });
+        var timeoutTimer = new Promise(function(resolve) { setTimeout(resolve, 2500); });
+        await Promise.race([fetchCall, timeoutTimer]);
+        return true;
+    }
+    window.__jpDispatchToGoogleScript = dispatchToGoogleScript;
+
+    window.handleConnectClick = function(event, type, url) {
+        if (sessionStorage.getItem('formSubmitted') === 'true') {
+            if (type === 'whatsapp') {
+                event.preventDefault();
+                var userName = sessionStorage.getItem('userName') || 'there';
+                var filmType = sessionStorage.getItem('filmType') || '<%= typeof product !== "undefined" && product ? product.name : "Packaging Materials" %>';
+                var cityLabel = '<%= typeof location !== "undefined" && location ? location.city : "" %>';
+                var customMsg = 'Hi Janvi Packaging, this is ' + userName + '. I need wholesale pricing for ' + filmType + (cityLabel ? ' in ' + cityLabel : '') + '.';
+                window.open('https://wa.me/919136048055?text=' + encodeURIComponent(customMsg), '_blank');
+                return false;
+            }
+            return true;
+        }
+
+        event.preventDefault();
+        pendingConnectUrl = url;
+        pendingConnectType = type;
+
+        var expressModal = document.getElementById('express-modal-overlay');
+        var submitText = document.getElementById('submitTextExpress');
+        var expressMsg = document.getElementById('expressMessage');
+        if (expressModal) {
+            expressModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (type === 'whatsapp') {
+                submitText.textContent = 'Chat on WhatsApp';
+                if (expressMsg) expressMsg.value = 'User requested Express WhatsApp connect';
+            } else {
+                submitText.textContent = 'Connect via Call';
+                if (expressMsg) expressMsg.value = 'User requested Express Call connect';
+            }
+        }
+        return false;
+    };
+
+    window.closeExpressModal = function() {
+        var expressModal = document.getElementById('express-modal-overlay');
+        if (expressModal) {
+            expressModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var expressOverlay = document.getElementById('express-modal-overlay');
+        if (expressOverlay) {
+            expressOverlay.addEventListener('click', function(e) {
+                if (e.target === expressOverlay) window.closeExpressModal();
+            });
+        }
+
+        // Attach Express Connect gating to WhatsApp & Call links (FABs, header/footer buttons, quick CTA)
+        document.querySelectorAll('a[href^="https://wa.me/"], a[href^="tel:"]').forEach(function(link) {
+            if (link.dataset.jpBound) return;
+            link.dataset.jpBound = '1';
+            link.addEventListener('click', function(ev) {
+                var href = link.getAttribute('href') || '';
+                var kind = href.indexOf('wa.me/') !== -1 ? 'whatsapp' : 'call';
+                return window.handleConnectClick(ev, kind, href);
+            });
+        });
+
+        // Mark session submitted when main contactForm submits too
+        var mainForm = document.getElementById('contactForm');
+        if (mainForm) {
+            mainForm.addEventListener('submit', function() {
+                var nEl = mainForm.querySelector('input[name="Name"]');
+                var fEl = mainForm.querySelector('select[name="Film Type"]');
+                if (nEl && nEl.value.trim()) sessionStorage.setItem('userName', nEl.value.trim());
+                if (fEl && fEl.value) sessionStorage.setItem('filmType', fEl.value);
+                sessionStorage.setItem('formSubmitted', 'true');
+            });
+        }
+
+        var expressForm = document.getElementById('contactFormExpress');
+        if (!expressForm) return;
+        expressForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var submitBtn = document.getElementById('expressSubmitBtn');
+            var submitText = document.getElementById('submitTextExpress');
+            var spinner = document.getElementById('loadingSpinnerExpress');
+            var msgBox = document.getElementById('formMessageExpress');
+
+            submitBtn.disabled = true;
+            submitText.textContent = 'Connecting...';
+            spinner.classList.remove('hidden');
+            msgBox.classList.add('hidden');
+
+            if (typeof userLocationData !== 'undefined') {
+                expressForm.querySelector('input[name="IP_Address"]').value = userLocationData.ip || 'Not available';
+                expressForm.querySelector('input[name="Detected_City"]').value = userLocationData.city || 'Not available';
+                expressForm.querySelector('input[name="Detected_Country"]').value = userLocationData.country || 'Not available';
+            }
+            if (typeof window.__jpSyncForms === 'function') window.__jpSyncForms(true);
+
+            var currentEventId = expressForm.querySelector('input[name="event_id"]') ? expressForm.querySelector('input[name="event_id"]').value : '';
+
+            var executeSubmit = async function(token) {
+                expressForm.querySelector('input[name="g-recaptcha-response"]').value = token || '';
+                expressForm.querySelector('input[name="Timestamp"]').value = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+                var scriptURL = 'https://script.google.com/macros/s/AKfycbyIcy3haMyESIv3SufN84-PIoZnWRBGeKWPV4wKFZtSRrBwgINwFCPB5ICEvUywZz2g/exec';
+                try {
+                    await dispatchToGoogleScript(scriptURL, new FormData(expressForm));
+                    var userName = expressForm.querySelector('input[name="Name"]').value.trim();
+                    var filmType = expressForm.querySelector('select[name="Film Type"]').value;
+                    var cityLabel = '<%= typeof location !== "undefined" && location ? location.city : "" %>';
+                    sessionStorage.setItem('formSubmitted', 'true');
+                    sessionStorage.setItem('userName', userName || 'there');
+                    sessionStorage.setItem('filmType', filmType || 'Packaging Materials');
+
+                    if (pendingConnectType === 'whatsapp') {
+                        var customMsg = 'Hi Janvi Packaging, this is ' + userName + '. I need wholesale pricing for ' + filmType + (cityLabel ? ' in ' + cityLabel : '') + '.';
+                        pendingConnectUrl = 'https://wa.me/919136048055?text=' + encodeURIComponent(customMsg);
+                    }
+
+                    if (typeof window.sendFrontendConversions === 'function') {
+                        window.sendFrontendConversions(expressForm, currentEventId, 'Express Lead', function() {
+                            window.closeExpressModal();
+                            window.location.href = pendingConnectUrl;
+                        });
+                    } else {
+                        window.closeExpressModal();
+                        window.location.href = pendingConnectUrl;
+                    }
+                } catch (err) {
+                    msgBox.textContent = 'Connection failed: ' + err.message;
+                    msgBox.className = 'text-xs p-2.5 rounded-lg text-center font-medium bg-red-100 text-red-800';
+                    msgBox.classList.remove('hidden');
+                    submitText.textContent = pendingConnectType === 'whatsapp' ? 'Chat on WhatsApp' : 'Connect via Call';
+                    spinner.classList.add('hidden');
+                    submitBtn.disabled = false;
+                }
+            };
+
+            if (typeof grecaptcha !== 'undefined') {
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('6LczL9krAAAAAP3m1X4agBCEPpVbzdJQF8gQ1vgB', { action: 'submit' })
+                        .then(executeSubmit)
+                        .catch(function() { executeSubmit(''); });
+                });
+            } else {
+                executeSubmit('');
+            }
+        });
+    });
+})();
+</script>

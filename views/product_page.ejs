@@ -13,61 +13,7 @@
         -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
     -->
 
-    <!-- Consolidated Analytics and Tracking Scripts -->
-    <!-- Meta Pixel Code -->
-    <script>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '712778631471419');
-        fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=712778631471419&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "rtup735gxy");
-    </script>
-
-    <!-- Google tag (gtag.js) - CONSOLIDATED SCRIPT -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16958346776"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'AW-16958346776');
-        gtag('config', 'G-FYDPD1DHRQ');
-    </script>
-    
-    <script>
-      function gtag_report_conversion(url) {
-        var callback = function () {
-          if (typeof(url) != 'undefined') {
-            window.location = url;
-          }
-        };
-        gtag('event', 'conversion', {
-            'send_to': 'AW-16958346776/XZW8CIr1vM8aEJisr5Y_',
-            'event_callback': callback
-        });
-        return false;
-      }
-    </script>
-    
-    <!-- Google reCAPTCHA v3 Script -->
-    <script src="https://www.google.com/recaptcha/api.js?render=6LczL9krAAAAAP3m1X4agBCEPpVbzdJQF8gQ1vgB"></script>
-
+    <%- include('partials/head_tracking') %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -75,27 +21,22 @@
     <!-- ======================= SEO OPTIMIZED METADATA ====================== -->
     <!-- =================================================================== -->
     
-    <!-- SEO Title: Primary Keyword First. Keep under 60 characters. -->
-    <title><%= product.name %> in <%= location.city %> | High-Quality Supply | Janvi Packaging</title>
+    <!-- SEO Title: Primary Keyword First. -->
+    <title><%= product.name %> Supplier in <%= locationCtx.areaLabel %> | Wholesale Supply | Janvi Packaging</title>
     
-    <!-- SEO Meta Description: Compelling ad copy for search results. Include keywords and a call to action. Keep under 160 characters. -->
-    <meta name="description" content="Get reliable, high-quality <%= product.name %> in <%= location.city %> from Janvi Packaging. We supply premium films for flexible packaging, lamination, and industrial use. Contact us for competitive pricing on bulk orders.">
+    <!-- SEO Meta Description -->
+    <meta name="description" content="Get reliable, wholesale <%= product.name %> in <%= locationCtx.areaLabel %> from Janvi Packaging. Premium <%= productCtx.categoryLabel.toLowerCase() %> with <%= locationCtx.dispatchWindow %>. Request bulk pricing today.">
     
-    <!-- SEO Keywords: Include primary, secondary, and long-tail keywords. -->
-    <meta name="keywords" content="<%= product.name %> in <%= location.city %>, <%= product.name %> <%= location.city %>, <%= product.name %> supplier <%= location.city %>, <%= product.name %> distributor <%= location.city %>, flexible packaging <%= location.city %>, lamination film <%= location.city %>, Janvi Packaging">
+    <!-- SEO Keywords -->
+    <meta name="keywords" content="<%= product.name %> in <%= location.city %>, <%= product.name %> <%= location.city %>, <%= product.name %> supplier <%= location.city %>, <%= product.name %> wholesale <%= location.city %>, <%= productCtx.categoryLabel.toLowerCase() %> <%= location.city %>, Janvi Packaging">
     
-    <!-- Canonical URL: Prevents duplicate content issues. -->
-    <link rel="canonical" href="https://janvipackaging.online/city-pages/<%= product.slug %>-in-<%= location.slug %>.html" />
+    <!-- Canonical URL: Self-referencing canonical for city page -->
+    <link rel="canonical" href="<%= canonicalUrl %>" />
 
     <meta name="author" content="Janvi Packaging">
 
-    <!-- Open Graph (for Social Media Sharing) & Favicon -->
+    <!-- Favicon -->
     <link rel="icon" href="https://www.janvipackaging.online/images/Janvi-Packaging-Logo" type="image/png">
-    <meta property="og:title" content="Your Trusted Supplier for <%= product.name %> in <%= location.city %>">
-    <meta property="og:description" content="Janvi Packaging offers a complete range of <%= product.name %> with reliable delivery in <%= location.city %>.">
-    <meta property="og:image" content="https://www.janvipackaging.online/images/bopp-film-og-image.jpg">
-    <meta property="og:url" content="https://janvipackaging.online/city-pages/<%= product.slug %>-in-<%= location.slug %>.html">
-    <meta property="og:type" content="website">
 
     <!-- Fonts and Tailwind CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -190,32 +131,7 @@
         }
     </style>
 
-    <!-- =================================================================== -->
-    <!-- ======================= SEO SCHEMA MARKUP ========================= -->
-    <!-- =================================================================== -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "<%= product.name %> Supply in <%= location.city %>",
-      "image": "https://www.janvipackaging.online/images/bopp-film-og-image.jpg",
-      "description": "Janvi Packaging is a leading supplier of high-quality <%= product.name %> (<%= product.description %>) in <%= location.city %>, catering to industrial and commercial packaging needs. Our films offer excellent clarity, strength, and barrier properties.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Janvi Packaging"
-      },
-      "supplier": {
-        "@type": "Organization",
-        "name": "Janvi Packaging",
-        "url": "https://janvipackaging.online/",
-        "logo": "https://www.janvipackaging.online/images/Janvi-Packaging-Logo"
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "<%= location.city %>"
-      }
-    }
-    </script>
+    <%- include('partials/city_seo_schema') %>
 </head>
 
 <body class="bg-section-light text-gray-800">
@@ -281,10 +197,10 @@
                 </h2>
                 <div class="max-w-4xl mx-auto text-base text-gray-700 space-y-5 leading-relaxed animate-on-scroll">
                     <p>
-                        As a trusted <strong><%= product.name %> supplier in <%= location.city %></strong>, Janvi Packaging understands that a consistent supply chain is vital for your manufacturing and packaging operations. We are proud to offer a dependable source of high-quality films, ensuring your production lines never face a shortage.
+                        As a trusted <strong><%= product.name %> supplier in <%= locationCtx.areaLabel %></strong>, Janvi Packaging understands that a consistent supply chain is vital for your manufacturing and packaging operations. We offer a dependable source of quality <%= productCtx.categoryLabel.toLowerCase() %>, ensuring your production lines never face a shortage.
                     </p>
                     <p>
-                        Our robust logistics network enables us to provide regular and timely deliveries to your facility in <%= location.city %>. We ship directly from our well-stocked warehouse, utilizing efficient transport services **by road and by rail** to guarantee your orders arrive on schedule. Partner with us for a seamless supply of superior packaging films.
+                        Our logistics network enables regular and timely deliveries to your facility in <%= locationCtx.areaLabel %>. We ship directly from our well-stocked Mumbai warehouse, utilizing efficient transport services <strong>by road and by rail</strong> (<%= locationCtx.dispatchWindow %>) to guarantee your orders arrive on schedule.
                     </p>
                 </div>
             </div>
@@ -305,7 +221,7 @@
                     <div class="bg-card-bg p-6 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition duration-300 animate-on-scroll" style="transition-delay: 100ms;">
                         <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">💰</span></div>
                         <h3 class="text-xl font-semibold mb-2 text-heading-dark">Competitive Pricing to Boost Your ROI</h3>
-                        <p class="text-gray-600 text-sm">As a major <strong>packaging film distributor in <%= location.city %></strong>, we offer aggressive pricing on bulk orders, helping you manage costs.</p>
+                        <p class="text-gray-600 text-sm">As a major <strong><%= productCtx.categoryLabel.toLowerCase() %> supplier for <%= location.city %></strong>, we offer aggressive wholesale pricing on bulk orders, helping you manage costs.</p>
                     </div>
                     <div class="bg-card-bg p-6 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition duration-300 animate-on-scroll" style="transition-delay: 200ms;">
                         <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🚚</span></div>
@@ -419,13 +335,16 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div><label for="country" class="form-label">Country</label><input type="text" id="country" name="Country" class="form-input" placeholder="India" required></div>
                                 <div>
-                                    <label for="filmType" class="form-label">Type of Film</label>
+                                    <label for="filmType" class="form-label">Product Required</label>
                                     <select id="filmType" name="Film Type" class="form-input" required>
-                                        <option value="">Select Film Type</option>
+                                        <option value="">Select Product</option>
                                         <option value="<%= product.name %>" selected><%= product.name %></option>
                                         <option value="BOPP Film">BOPP Film</option>
                                         <option value="Polyester Film">Polyester Film</option>
                                         <option value="LDPE Film">LDPE Film</option>
+                                        <option value="Kraft & Butter Paper">Kraft &amp; Butter Paper</option>
+                                        <option value="Paperboard / Duplex">Paperboard / Duplex</option>
+                                        <option value="Aluminium Container Lid">Aluminium Container Lid</option>
                                         <option value="Other">Other</option>
                                     </select>
                                 </div>
@@ -442,6 +361,7 @@
                 </div>
             </div>
         </section>
+        <%- include('partials/city_enrichment') %>
     </main>
 
     <footer class="bg-primary-dark text-white-subtle py-8 sm:py-10 rounded-t-3xl shadow-xl">
@@ -460,10 +380,10 @@
                     </ul>
                    <h4 class="text-lg font-bold mt-6 mb-3 text-accent-light">Legal & Policies</h4>
                     <ul class="space-y-2 text-xs sm:text-sm">
-                        <li><a href="privacy-policy.html" class="text-gray-400 hover:text-white transition duration-300">Privacy Policy</a></li>
-                        <li><a href="shipping-policy.html" class="text-gray-400 hover:text-white transition duration-300">Shipping Policy</a></li>
-                        <li><a href="disclaimer.html" class="text-gray-400 hover:text-white transition duration-300">Disclaimer</a></li>
-                        <li><a href="terms-of-use.html" class="text-gray-400 hover:text-white transition duration-300">Terms of Use</a></li>
+                        <li><a href="https://janvipackaging.online/privacy-policy.html" class="text-gray-400 hover:text-white transition duration-300">Privacy Policy</a></li>
+                        <li><a href="https://janvipackaging.online/shipping-policy.html" class="text-gray-400 hover:text-white transition duration-300">Shipping Policy</a></li>
+                        <li><a href="https://janvipackaging.online/disclaimer.html" class="text-gray-400 hover:text-white transition duration-300">Disclaimer</a></li>
+                        <li><a href="https://janvipackaging.online/terms-of-use.html" class="text-gray-400 hover:text-white transition duration-300">Terms of Use</a></li>
                     </ul>
                 </div>
                 <div class="animate-on-scroll">
